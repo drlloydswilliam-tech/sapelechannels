@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign In | Sapele Channels</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --gold: #fbbf24;
+    --dark-bg: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    color: white;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* NAVBAR */
+header {
+    padding: 20px 5%;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    color: var(--primary-blue);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -1px;
+}
+
+header a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+header a:hover { color: white; }
+
+/* LOGIN BOX */
+.container {
+    max-width: 420px;
+    width: 90%;
+    margin: auto;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    padding: 40px 30px;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.container h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #fff, var(--primary-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.container p.subtitle {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* FORM */
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.2);
+    color: white;
+    font-size: 16px;
+    transition: 0.3s;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-blue);
+    background: rgba(0,0,0,0.4);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.1);
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 16px;
+    background: var(--accent-red);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.3);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* LINKS */
+.link-area {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.link-area a {
+    color: var(--primary-blue);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.link-area p {
+    color: #64748b;
+    margin-top: 10px;
+}
+
+/* RECOVERY BOX */
+#forgotBox {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 16px;
+    border: 1px dashed rgba(255,255,255,0.2);
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#forgotBox h3 { font-size: 18px; margin-bottom: 10px; color: white; }
+
+#recoverInput {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: #0f172a;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.success-text { color: #4ade80; font-size: 13px; margin-top: 10px; font-weight: 600; }
+.error-text { color: #f87171; font-size: 13px; margin-top: 10px; font-weight: 600; }
+
+.login-error {
+    color: #f87171;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 15px;
+    text-align: center;
+    padding: 12px;
+    background: rgba(248, 113, 113, 0.1);
+    border-radius: 8px;
+    border-left: 3px solid #f87171;
+}
+
+.login-success {
+    color: #4ade80;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 15px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .container { padding: 30px 20px; }
+    .container h1 { font-size: 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Sapele Channels</div>
+    <a href="index.html">← Back to Home</a>
+</header>
+
+<div class="container">
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Enter your credentials to access the gist.</p>
+
+    <form id="loginForm">
+        <div class="form-group">
+            <label>User ID or Email</label>
+            <input type="text" id="user" placeholder="e.g. channels01" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit">Sign Into Dashboard</button>
+
+        <div id="loginError" class="login-error" style="display: none;"></div>
+
+        <div class="link-area">
+            <a id="forgotLink">Forgot Password?</a>
+            <p>Don't have an account? <a href="join.html">Join Now</a></p>
+        </div>
+    </form>
+
+    <div id="forgotBox">
+        <h3>Recovery</h3>
+        <p style="font-size: 13px; color: #94a3b8; margin-bottom: 15px;">
+            We'll send a reset link to your registered email.
+        </p>
+
+        <input type="text" id="recoverInput" placeholder="Enter Email or User ID">
+        <button onclick="recoverPassword()" style="padding: 10px; font-size: 14px; background: transparent; border: 1px solid var(--primary-blue); color: var(--primary-blue); box-shadow: none;">Send Reset Link</button>
+
+        <div id="recoverMsg"></div>
+    </div>
+</div>
+
+<script type="module">
+// API Configuration
+import { API_BASE_URL } from './config.js';
+
+class ApiService {
+  constructor() {
+    this.token = localStorage.getItem('token');
+  }
+
+  setToken(token) {
+    this.token = token;
+    localStorage.setItem('token', token);
+  }
+
+  clearToken() {
+    this.token = null;
+    localStorage.removeItem('token');
+  }
+
+  async request(endpoint, options = {}) {
+    const url = `${API_BASE_URL}${endpoint}`;
+    const headers = {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    };
+
+    if (this.token) {
+      headers.Authorization = `Bearer ${this.token}`;
+    }
+
+    try {
+      const response = await fetch(url, {
+        method: options.method || 'GET',
+        headers,
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || error.errors?.join(', ') || 'Request failed');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('API Error:', error);
+      throw error;
+    }
+  }
+
+  login(user, password) {
+    return this.request('/auth/login', {
+      method: 'POST',
+      body: { user, password },
+    });
+  }
+
+  forgotPassword(email) {
+    return this.request('/auth/forgot-password', {
+      method: 'POST',
+      body: { email },
+    });
+  }
+}
+
+const apiService = new ApiService();
+
+// Toggle forgot password
+const forgotLink = document.getElementById("forgotLink");
+const forgotBox = document.getElementById("forgotBox");
+
+forgotLink.addEventListener("click", () => {
+    if (forgotBox.style.display === "block") {
+        forgotBox.style.display = "none";
+    } else {
+        forgotBox.style.display = "block";
+        forgotBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+});
+
+// Password Recovery with API Integration
+async function recoverPassword() {
+    const input = document.getElementById("recoverInput").value;
+    const msg = document.getElementById("recoverMsg");
+
+    if (!input) {
+        msg.innerHTML = "<div class='error-text'>Please enter your email or user ID</div>";
+        return;
+    }
+
+    try {
+        const response = await apiService.forgotPassword(input);
+        msg.innerHTML = "<div class='success-text'>✅ Recovery link sent to your email!</div>";
+        
+        setTimeout(() => {
+            forgotBox.style.display = "none";
+            msg.innerHTML = "";
+        }, 3000);
+    } catch (error) {
+        msg.innerHTML = "<div class='error-text'>❌ " + error.message + "</div>";
+    }
+}
+
+// Login with API Integration
+document.getElementById("loginForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    
+    const user = document.getElementById("user").value;
+    const password = document.getElementById("password").value;
+    const btn = this.querySelector('button');
+    const errorDiv = document.getElementById("loginError");
+    
+    if (!user || !password) {
+        errorDiv.innerText = "❌ Please enter both User ID and Password";
+        errorDiv.style.display = "block";
+        return;
+    }
+    
+    btn.innerText = "Authenticating...";
+    btn.disabled = true;
+    errorDiv.style.display = "none";
+
+    try {
+        const response = await apiService.login(user, password);
+        
+        // Save token
+        apiService.setToken(response.token);
+
+        if (response.user?.role === 'admin') {
+            window.location.href = 'admin.html';
+            return;
+        }
+
+        if (!response.user?.isActive) {
+            sessionStorage.setItem('pendingActivation', JSON.stringify({
+                userId: response.user.userId,
+                membership: response.user.membership,
+            }));
+            window.location.href = 'membership-activation.html';
+            return;
+        }
+
+        // Show success
+        errorDiv.className = "login-success";
+        errorDiv.innerText = "✅ Login successful! Redirecting...";
+        errorDiv.style.display = "block";
+        
+        // Redirect to dashboard
+        setTimeout(() => {
+            window.location.href = "dashboard.html";
+        }, 800);
+    } catch (error) {
+        errorDiv.innerText = "❌ " + error.message;
+        errorDiv.className = "login-error";
+        errorDiv.style.display = "block";
+        btn.innerText = "Sign Into Dashboard";
+        btn.disabled = false;
+    }
+});
+</script>
+
+</body>
+</html>

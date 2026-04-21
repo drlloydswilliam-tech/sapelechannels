@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sapele Aproko | Premium Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary-gold: #facc15;
+  --fb-blue: #0866ff;
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.1);
+  --modal-bg: #1e293b;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #0f172a;
+  color: #f1f5f9;
+  height: 100vh;
+  overflow: hidden; 
+}
+
+/* NAVBAR */
+header {
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo { font-size: 24px; font-weight: 800; color: var(--primary-gold); }
+
+.logout-btn {
+  background: var(--primary-gold);
+  color: #000;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* LAYOUT */
+.main-wrapper {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  height: calc(100vh - 60px);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.feed-column {
+  overflow-y: auto;
+  padding-right: 10px;
+}
+.feed-column::-webkit-scrollbar { width: 5px; }
+.feed-column::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+.sidebar-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  height: fit-content;
+}
+
+.sidebar-card h4 {
+  margin-top: 0;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  color: #94a3b8;
+}
+
+.sidebar-card p {
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.sidebar-card p:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* RENEW BUTTON */
+.renew-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--primary-gold);
+  color: var(--primary-gold);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.renew-btn:hover {
+  background: var(--primary-gold);
+  color: #000;
+}
+
+/* POST STYLING */
+.post-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+
+.post-header { display: flex; align-items: center; margin-bottom: 12px; }
+.avatar-circle { 
+    width: 40px; 
+    height: 40px; 
+    background: linear-gradient(45deg, var(--primary-gold), #ca8a04); 
+    border-radius: 50%; 
+    margin-right: 12px; 
+}
+
+.admin-info .name { font-weight: 700; display: block; color: #fff; }
+.admin-info .time { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.post-content { 
+    line-height: 1.5; 
+    margin-bottom: 12px; 
+    font-size: 15px;
+    word-wrap: break-word; 
+    overflow-wrap: break-word;
+}
+
+.truncated {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.read-more-btn {
+    color: var(--primary-gold);
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.post-img { width: 100%; border-radius: 8px; margin: 10px 0; object-fit: cover; max-height: 350px; }
+
+/* ACTIONS */
+.post-actions {
+  display: flex;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0;
+  padding: 5px 0;
+}
+
+.action-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.action-btn:hover { background: rgba(255,255,255,0.05); color: #fff; }
+.action-btn.liked { color: var(--fb-blue); }
+
+/* COMMENTS */
+.comment-item { 
+    background: rgba(255,255,255,0.05); 
+    padding: 10px; 
+    border-radius: 12px; 
+    margin-bottom: 8px; 
+    font-size: 13px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+.comment-item strong { color: var(--primary-gold); }
+
+.view-all-comments {
+    font-size: 13px;
+    color: #94a3b8;
+    cursor: pointer;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.comment-input-area { display: flex; gap: 8px; margin-top: 10px; }
+.comment-input-area input {
+  flex: 1;
+  background: #1e293b;
+  border: 1px solid var(--border);
+  padding: 10px 15px;
+  border-radius: 20px;
+  color: white;
+  outline: none;
+}
+
+/* MODAL */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: var(--modal-bg);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 16px;
+    padding: 20px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+.modal-body { overflow-y: auto; flex: 1; }
+
+@media(max-width: 1000px) {
+  .main-wrapper { grid-template-columns: 1fr; }
+  .sidebar-card.left, .sidebar-card.right { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Sapele Aproko</div>
+  <div>
+    <span style="color: #22c55e; margin-right: 15px; font-weight: 600;">● <span id="onlineUsers">142</span> Online</span>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="main-wrapper">
+  <div class="sidebar-card left">
+    <h4>Shortcuts</h4>
+    <p onclick="renewSubscription()">💳 Subscription & Plans</p>
+    <p>⭐ Premium Archives</p>
+    <p>⚙️ Account Settings</p>
+    <hr style="opacity:0.1; margin:15px 0;">
+    <button class="renew-btn" onclick="renewSubscription()">Renew Membership</button>
+  </div>
+
+  <div class="feed-column">
+    <div id="postsContainer"></div>
+  </div>
+
+  <div class="sidebar-card right">
+    <h3>Profile Status</h3>
+    <div id="planBox" style="background: rgba(34, 197, 94, 0.1); padding: 15px; border-radius: 12px; border: 1px solid #22c55e;">
+        <p style="margin:0; font-weight:700; color:#22c55e;" id="planTitle">ACTIVE PLAN: PREMIUM</p>
+        <p style="margin:5px 0 0 0; font-size:12px; opacity:0.8;">Expires: 20 April 2026</p>
+    </div>
+    <h4 style="margin-top:20px;">Support</h4>
+    <p style="font-size: 14px; opacity: 0.7;">Contact us for help with your subscription.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="commentModal">
+    <div class="modal-content">
+        <div class="modal-header" style="display:flex; justify-content:space-between; margin-bottom:15px;">
+            <h3>All Comments</h3>
+            <span style="cursor:pointer; font-size:24px;" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body" id="fullCommentList"></div>
+    </div>
+</div>
+
+<script type="module">
+// API Configuration
+import { API_BASE_URL } from './config.js';
+
+class ApiService {
+  constructor() {
+    this.token = localStorage.getItem('token');
+  }
+
+  setToken(token) {
+    this.token = token;
+    localStorage.setItem('token', token);
+  }
+
+  clearToken() {
+    this.token = null;
+    localStorage.removeItem('token');
+  }
+
+  async request(endpoint, options = {}) {
+    const url = `${API_BASE_URL}${endpoint}`;
+    const headers = {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    };
+
+    if (this.token) {
+      headers.Authorization = `Bearer ${this.token}`;
+    }
+
+    try {
+      const response = await fetch(url, {
+        method: options.method || 'GET',
+        headers,
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || error.errors?.join(', ') || 'Request failed');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('API Error:', error);
+      throw error;
+    }
+  }
+
+  getAllPosts(limit = 50) {
+    return this.request(`/posts?limit=${limit}`);
+  }
+
+  likePost(id) {
+    return this.request(`/posts/${id}/like`, { method: 'POST' });
+  }
+
+  addComment(postId, text) {
+    return this.request(`/posts/${postId}/comment`, {
+      method: 'POST',
+      body: { text },
+    });
+  }
+
+  getCurrentUser() {
+    return this.request('/users/profile');
+  }
+}
+
+const apiService = new ApiService();
+let currentUser = { username: 'Guest', fullName: 'User' };
+let posts = [];
+
+// Format date
+function formatFullDate(isoString) {
+    const d = new Date(isoString);
+    return d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) + ", " + 
+           d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
+}
+
+// Render posts from API
+async function renderPosts() {
+  const container = document.getElementById("postsContainer");
+  container.innerHTML = "<p style='text-align:center; color: #94a3b8;'>Loading posts...</p>";
+
+  try {
+    const response = await apiService.getAllPosts(50);
+    posts = response.posts || [];
+
+    container.innerHTML = "";
+
+    if (posts.length === 0) {
+      container.innerHTML = "<p style='text-align:center; color: #94a3b8;'>No posts yet. Be the first to share!</p>";
+      return;
+    }
+
+    posts.forEach((p, index) => {
+      const displayComments = (p.comments || []).slice(-4);
+      const hasMore = (p.comments || []).length > 4;
+
+      const postDiv = document.createElement("div");
+      postDiv.className = "post-card";
+      
+      postDiv.innerHTML = `
+        <div class="post-header">
+          <div class="avatar-circle"></div>
+          <div class="admin-info">
+            <span class="name">${p.authorName || 'Sapele Aproko'}</span>
+            <span class="time">${formatFullDate(p.createdAt)}</span>
+          </div>
+        </div>
+        <div class="post-content ${p.content.length > 200 ? 'truncated' : ''}" id="text-${index}">${p.content}</div>
+        ${p.content.length > 200 ? `<div class="read-more-btn" onclick="toggleReadMore(${index})">Read More...</div>` : ''}
+        ${p.mediaUrls && p.mediaUrls.length > 0 ? `<img src="${p.mediaUrls[0]}" class="post-img" onerror="this.style.display='none'">` : ""}
+        <div class="post-actions">
+          <button class="action-btn" onclick="likePost('${p.id}', ${index})">
+            👍 Like (${p.likes || 0})
+          </button>
+          <button class="action-btn" onclick="openCommentModal(${index})">
+            💬 Comments (${(p.comments || []).length})
+          </button>
+        </div>
+        <div class="comment-list">
+          ${hasMore ? `<span class="view-all-comments" onclick="openCommentModal(${index})">View all comments...</span>` : ''}
+          ${displayComments.map((c, ci) => `<div class="comment-item"><strong>${c.userName}:</strong> ${c.text}</div>`).join('')}
+        </div>
+        <div class="comment-input-area">
+          <input type="text" id="input-${index}" placeholder="Write a comment...">
+          <button class="logout-btn" style="padding: 5px 12px; font-size:12px;" onclick="addComment('${p.id}', ${index})">Send</button>
+        </div>
+      `;
+      container.appendChild(postDiv);
+    });
+  } catch (error) {
+    container.innerHTML = `<p style='text-align:center; color: #f87171;'>Error loading posts: ${error.message}</p>`;
+  }
+}
+
+// Load current user
+async function loadCurrentUser() {
+  try {
+    const response = await apiService.getCurrentUser();
+    currentUser = response.user;
+
+    if (!currentUser.isActive) {
+      sessionStorage.setItem('pendingActivation', JSON.stringify({
+        userId: currentUser.userId,
+        membership: currentUser.membership,
+      }));
+      window.location.href = 'membership-activation.html';
+      return;
+    }
+
+    const planTitle = document.getElementById('planTitle');
+    if (planTitle) {
+      planTitle.innerText = `ACTIVE PLAN: ${currentUser.membership?.toUpperCase() || 'STANDARD'}`;
+    }
+  } catch (error) {
+    console.log('User not logged in or token expired');
+    if (!apiService.token) {
+      setTimeout(() => {
+        window.location.href = 'signin.html';
+      }, 1000);
+    }
+  }
+}
+
+// SUBSCRIPTION LOGIC
+function renewSubscription() {
+    alert("Redirecting to payment gateway... Select your preferred plan.");
+    window.location.href = "join.html";
+}
+
+// Comment Modal
+function openCommentModal(index) {
+    const modal = document.getElementById("commentModal");
+    const list = document.getElementById("fullCommentList");
+    const p = posts[index];
+    list.innerHTML = (p.comments || []).map(c => `
+        <div class="comment-item" style="background: rgba(255,255,255,0.08);">
+            <strong>${c.userName}:</strong> ${c.text}
+        </div>
+    `).join('');
+    modal.style.display = "flex";
+}
+
+function closeModal() { 
+    document.getElementById("commentModal").style.display = "none"; 
+}
+
+// Toggle read more
+function toggleReadMore(index) {
+    const textEl = document.getElementById(`text-${index}`);
+    const isTruncated = textEl.classList.toggle('truncated');
+    event.target.innerText = isTruncated ? "Read More..." : "Show Less";
+}
+
+// Like post
+async function likePost(postId, index) {
+    try {
+        const response = await apiService.likePost(postId);
+        posts[index] = response.post;
+        renderPosts();
+    } catch (error) {
+        alert('Error liking post: ' + error.message);
+    }
+}
+
+// Add comment
+async function addComment(postId, index) {
+    const input = document.getElementById(`input-${index}`);
+    const text = input.value.trim();
+    
+    if (!text) return;
+    
+    try {
+        const response = await apiService.addComment(postId, text);
+        posts[index] = response.post;
+        input.value = "";
+        renderPosts();
+    } catch (error) {
+        alert('Error adding comment: ' + error.message);
+    }
+}
+
+// Logout
+function logout() {
+    apiService.clearToken();
+    window.location.href = "index.html";
+}
+
+// Initial load
+window.addEventListener('load', () => {
+    if (!apiService.token) {
+        window.location.href = 'signin.html';
+        return;
+    }
+    loadCurrentUser();
+    renderPosts();
+});
+
+// Update online users count
+setInterval(() => {
+    document.getElementById("onlineUsers").innerText = 140 + Math.floor(Math.random()*25);
+}, 4000);
+</script>
+
+</body>
+</html>

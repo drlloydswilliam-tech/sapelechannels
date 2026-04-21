@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Activate Membership | Sapele Aproko</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #facc15;
+  --white: #f8fafc;
+  --blue: #38bdf8;
+  --bg: #020617;
+  --card: rgba(15, 23, 42, 0.88);
+}
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+body {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top, #1e293b 0%, #020617 100%);
+  color: var(--white);
+}
+.card {
+  width:min(520px, 94%);
+  padding: 34px 30px;
+  border-radius: 24px;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 30px 80px -40px rgba(0,0,0,0.8);
+}
+.card h1 { font-size: 28px; margin-bottom: 10px; }
+.card p { color: #94a3b8; line-height:1.7; margin-bottom: 24px; }
+.status-box {
+  background: rgba(56, 189, 248, 0.08);
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  margin-bottom: 24px;
+}
+.status-box strong { display:block; margin-bottom: 6px; color: var(--white); }
+.status-box span { color: #cbd5e1; }
+.button-group { display:flex; gap: 12px; flex-wrap:wrap; }
+.button {
+  flex:1;
+  min-width: 140px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.button.primary { background: var(--gold); color: #000; }
+.button.secondary { background: rgba(255,255,255,0.08); color: var(--white); }
+.button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.error { color: #f87171; margin-top: 18px; }
+@media(max-width:480px) { .button-group { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Activate Your Membership</h1>
+  <p>Only paid and activated members can access the dashboard. Complete activation now to unlock your premium content.</p>
+
+  <div id="statusBox" class="status-box">
+    <strong id="planText">Membership Plan: Pending</strong>
+    <span id="userText">User: —</span>
+  </div>
+
+  <div class="button-group">
+    <button id="activateBtn" class="button primary">Activate Membership</button>
+    <button id="signinBtn" class="button secondary">Return to Sign In</button>
+  </div>
+
+  <p id="infoText">Payment is required to complete activation. This is a simulated activation page; your membership will be enabled once you click the button.</p>
+  <div id="errorMessage" class="error"></div>
+</div>
+
+<script>
+// API Configuration
+const API_BASE_URL = window.location.hostname === 'localhost'
+  ? 'http://localhost:5000/api'
+  : 'https://your-render-app-url.onrender.com/api';
+const token = localStorage.getItem('token');
+const pending = sessionStorage.getItem('pendingActivation');
+const statusBox = document.getElementById('statusBox');
+const planText = document.getElementById('planText');
+const userText = document.getElementById('userText');
+const errorMessage = document.getElementById('errorMessage');
+const activateBtn = document.getElementById('activateBtn');
+const signinBtn = document.getElementById('signinBtn');
+
+if (!token) {
+  window.location.href = 'signin.html';
+}
+
+if (!pending) {
+  planText.textContent = 'No pending activation found';
+  userText.textContent = 'Please sign in again to continue.';
+  activateBtn.disabled = true;
+}
+
+const pendingData = pending ? JSON.parse(pending) : {};
+if (pendingData.membership) {
+  planText.textContent = `Membership Plan: ${pendingData.membership}`;
+}
+if (pendingData.userId) {
+  userText.textContent = `User: ${pendingData.userId}`;
+}
+
+activateBtn.addEventListener('click', async () => {
+  errorMessage.textContent = '';
+  activateBtn.disabled = true;
+  activateBtn.innerText = 'Activating...';
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/users/activate`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || 'Activation failed');
+    }
+
+    sessionStorage.removeItem('pendingActivation');
+    window.location.href = 'dashboard.html';
+  } catch (error) {
+    errorMessage.textContent = error.message;
+    activateBtn.disabled = false;
+    activateBtn.innerText = 'Activate Membership';
+  }
+});
+
+signinBtn.addEventListener('click', () => {
+  window.location.href = 'signin.html';
+});
+</script>
+</body>
+</html>

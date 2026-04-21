@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sapele Channels| The Heart of Gist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --gold: #fbbf24;
+    --dark-bg: #0f172a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--dark-bg);
+  color: white;
+  line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary-blue);
+  letter-spacing: -1px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nav-buttons button, .admin-btn {
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.login {
+  background: transparent;
+  border: 1px solid var(--primary-blue);
+  color: var(--primary-blue);
+}
+
+.signup {
+  background: var(--accent-red);
+  color: white;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.admin-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.admin-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* HERO SECTION */
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 5%;
+  background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 100%);
+}
+
+.hero h1 {
+  font-size: clamp(32px, 8vw, 64px); /* Fluid typography */
+  font-weight: 800;
+  max-width: 900px;
+  line-height: 1.1;
+  margin-bottom: 25px;
+  background: linear-gradient(to bottom, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: clamp(16px, 4vw, 20px);
+  color: #94a3b8;
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+.hero .cta-btn {
+  padding: 18px 45px;
+  background: var(--accent-red);
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: 800;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.3s;
+  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+}
+
+.hero .cta-btn:hover {
+  transform: translateY(-5px);
+  filter: brightness(1.1);
+}
+
+.user-counter {
+  margin-top: 35px;
+  padding: 10px 25px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  font-weight: 700;
+  color: var(--gold);
+  animation: glow 2s infinite alternate;
+}
+
+/* FEATURES */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 80px 5%;
+  background: #020617;
+}
+
+.feature-box {
+  background: rgba(255,255,255,0.03);
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: 0.3s;
+}
+
+.feature-box:hover {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-10px);
+  border-color: var(--primary-blue);
+}
+
+.feature-box h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: var(--primary-blue);
+}
+
+.feature-box p {
+  color: #94a3b8;
+  font-size: 16px;
+}
+
+/* MOBILE OPTIMIZATIONS */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+  .logo { font-size: 20px; }
+  .nav-buttons button, .admin-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+  .hero h1 {
+    text-align: center;
+  }
+  .feature-box {
+    padding: 30px 20px;
+  }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px rgba(251, 191, 36, 0.2); }
+  to { box-shadow: 0 0 20px rgba(251, 191, 36, 0.5); }
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 50px 20px;
+  background: #020617;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  color: #4b5563;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="logo">Sapele Channels</div>
+  <div class="nav-buttons">
+    <a href="signin.html"><button class="login">Sign In</button></a>
+    <a href="join.html"><button class="signup">Join Now</button></a>
+    <a href="admin-auth.html" class="admin-btn">Admin</a>
+  </div>
+</div>
+
+<div class="hero">
+  <h1>Your Daily Dose of <span style="color:var(--primary-blue)">Pure Sapele Gist.</span></h1>
+  <p>Exclusive updates, political insights, and business intelligence you won't find anywhere else.</p>
+  
+  <a href="join.html" class="cta-btn">Unlock Premium Access</a>
+
+  <div class="user-counter">
+    🏆 <span id="userCount">10,001</span> Registered Users
+  </div>
+</div>
+
+<div class="features">
+  <div class="feature-box">
+    <h3>🏛️ Political Gist</h3>
+    <p>Behind-the-scenes updates on local policies and insider political movements across Sapele and beyond.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>💼 Business Insight</h3>
+    <p>Market trends and economic updates to help the Sapele entrepreneur stay two steps ahead.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>📰 Breaking News</h3>
+    <p>Real-time information delivered with accuracy and speed. If it's happening, you'll see it here first.</p>
+  </div>
+</div>
+
+<div class="footer">
+  &copy; 2026 Sapele Channels. Engineered for the Elite.<br>
+  <span style="margin-top:10px; display:inline-block; font-size:12px;">Terms of Service • Privacy Policy</span>
+</div>
+<script>
+    function animateUserCount() {
+        const userCountElement = document.getElementById("userCount");
+        
+        // 1. Get the current count from storage, or start at 10001
+        let currentCount = parseInt(localStorage.getItem("totalUsers")) || 10001;
+        
+        // 2. Simulate a new registration by adding 1 every time the page refreshes
+        // (In a real app, this would come from your database)
+        currentCount += 1;
+        localStorage.setItem("totalUsers", currentCount);
+
+        // 3. Animation Logic
+        let startValue = currentCount - 20; // Start the roll from 20 digits back
+        const duration = 2000; // Animation lasts 2 seconds
+        const startTime = performance.now();
+
+        function updateNumber(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            
+            // Ease-out function to make it slow down at the end
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+            
+            const value = Math.floor(startValue + (currentCount - startValue) * easeOut);
+            userCountElement.textContent = value.toLocaleString(); // Adds commas (e.g., 10,002)
+
+            if (progress < 1) {
+                requestAnimationFrame(updateNumber);
+            }
+        }
+
+        requestAnimationFrame(updateNumber);
+    }
+
+    // Initialize when the page loads
+    window.onload = animateUserCount;
+</script>
+</body>
+</html>

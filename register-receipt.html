@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Registration Receipt | Sapele Aproko</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --gold: #fbbf24;
+    --dark-bg: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.85);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+    color: white;
+}
+.card {
+    width: min(520px, 92%);
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 28px;
+    padding: 34px 32px;
+    box-shadow: 0 25px 70px -30px rgba(0, 0, 0, 0.8);
+}
+.card h1 {
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+.card p.subtitle {
+    color: #94a3b8;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+.receipt {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 18px;
+    padding: 22px;
+    border: 1px solid rgba(56, 189, 248, 0.18);
+}
+.receipt-item {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 12px 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.receipt-item:last-child { border-bottom: none; }
+.receipt-item strong {
+    color: #94a3b8;
+    font-size: 14px;
+}
+.receipt-item span {
+    color: white;
+    font-weight: 700;
+    word-break: break-word;
+}
+.note {
+    margin-top: 22px;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+.button {
+    flex: 1;
+    min-width: 140px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+.button.primary { background: var(--primary-blue); color: #000; }
+.button.secondary { background: rgba(255,255,255,0.08); color: white; }
+.button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.hidden { display: none; }
+.error-message {
+    color: #f87171;
+    margin-top: 20px;
+    text-align: center;
+}
+@media (max-width: 520px) {
+    .receipt-item { grid-template-columns: 1fr; }
+    .receipt-item strong { margin-bottom: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="card">
+    <h1>Registration Receipt</h1>
+    <p class="subtitle">Your new account details are shown below. Keep this page safe for now, then sign in to access the dashboard.</p>
+
+    <div id="receipt" class="receipt hidden">
+        <div class="receipt-item"><strong>Full Name:</strong><span id="fullNameValue"></span></div>
+        <div class="receipt-item"><strong>User ID:</strong><span id="userIdValue"></span></div>
+        <div class="receipt-item"><strong>Password:</strong><span id="passwordValue"></span></div>
+        <div class="receipt-item"><strong>Membership:</strong><span id="membershipValue"></span></div>
+    </div>
+
+    <p id="note" class="note hidden">This page displays the credentials you used during registration. We do not store your password in plain text, so please save it now before closing this tab.</p>
+    <p id="activationNote" class="note hidden">Your membership has been created but is not yet active. You will need to activate it before you can access the dashboard.</p>
+    <p id="fallback" class="note hidden">No registration data was found. Please <a href="register.html" style="color: var(--primary-blue); text-decoration: none;">register again</a>.</p>
+    <div id="buttonGroup" class="button-group hidden">
+        <button class="button primary" onclick="goToSignin()">Go to Sign In</button>
+        <button class="button secondary" onclick="clearReceipt()">Clear & Close</button>
+    </div>
+    <div id="errorMessage" class="error-message hidden"></div>
+</div>
+
+<script>
+const receiptData = sessionStorage.getItem('registrationReceipt');
+const receiptEl = document.getElementById('receipt');
+const noteEl = document.getElementById('note');
+const fallbackEl = document.getElementById('fallback');
+const buttonGroup = document.getElementById('buttonGroup');
+const errorMessage = document.getElementById('errorMessage');
+
+function showError(message) {
+    errorMessage.textContent = message;
+    errorMessage.classList.remove('hidden');
+}
+
+function goToSignin() {
+    window.location.href = 'signin.html';
+}
+
+function clearReceipt() {
+    sessionStorage.removeItem('registrationReceipt');
+    window.location.href = 'signin.html';
+}
+
+if (!receiptData) {
+    fallbackEl.classList.remove('hidden');
+} else {
+    try {
+        const receipt = JSON.parse(receiptData);
+        document.getElementById('fullNameValue').textContent = receipt.fullName || '—';
+        document.getElementById('userIdValue').textContent = receipt.userId || '—';
+        document.getElementById('passwordValue').textContent = receipt.password || '—';
+        document.getElementById('membershipValue').textContent = receipt.membership || 'Standard';
+        if (receipt.isActive === false) {
+            document.getElementById('activationNote').classList.remove('hidden');
+        }
+
+        receiptEl.classList.remove('hidden');
+        noteEl.classList.remove('hidden');
+        buttonGroup.classList.remove('hidden');
+    } catch (err) {
+        showError('Unable to load registration receipt. Please register again.');
+    }
+}
+</script>
+</body>
+</html>

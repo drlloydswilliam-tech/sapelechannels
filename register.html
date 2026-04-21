@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register | Sapele Channels</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --gold: #fbbf24;
+    --dark-bg: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+    color: white;
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    padding: 20px 5%;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    color: var(--primary-blue);
+    font-weight: 800;
+    font-size: 22px;
+}
+
+header a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* REGISTRATION CONTAINER */
+.container {
+    max-width: 550px;
+    width: 90%;
+    margin: 40px auto;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    padding: 40px 30px;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.main-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+/* PLAN BADGE */
+.plan-summary {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid var(--primary-blue);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.plan-summary h3 {
+    color: var(--primary-blue);
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.plan-summary p {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+/* FORM FIELDS */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.field-group {
+    text-align: left;
+}
+
+.field-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 5px;
+    margin-left: 5px;
+    text-transform: uppercase;
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.2);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary-blue);
+    background: rgba(0,0,0,0.4);
+}
+
+/* DOB DISPLAY */
+#dobDisplay {
+    background: var(--gold);
+    color: #000;
+    padding: 8px 15px;
+    border-radius: 8px;
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 10px;
+    display: none; /* Hidden until date picked */
+}
+
+/* BUTTON */
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--accent-red);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+    box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.4);
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.error-box {
+    color: #f87171;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 15px;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #4b5563;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .container { padding: 30px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Sapele Channels</div>
+    <a href="join.html">← Change Plan</a>
+</header>
+
+<div class="container">
+    <h1 class="main-title">Create Account</h1>
+    
+    <div class="plan-summary">
+        <h3 id="planTitle">Registration</h3>
+        <p id="planPrice">Processing Selection...</p>
+        <div id="dobDisplay"></div>
+    </div>
+
+    <form id="registerForm">
+        <div class="form-grid">
+            <div class="field-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter full name" required>
+            </div>
+            
+            <div class="field-group">
+                <label>Desired User ID</label>
+                <input type="text" id="userId" placeholder="e.g. Pele_King" required>
+            </div>
+
+            <div class="field-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="field-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="••••••••" required>
+            </div>
+
+            <div class="field-group">
+                <label>Date of Birth</label>
+                <input type="date" id="dob" required>
+            </div>
+
+            <div class="field-group">
+                <label>Telephone Number</label>
+                <input type="tel" id="phone" placeholder="+234..." required>
+            </div>
+
+            <div class="field-group">
+                <label>Residential Address</label>
+                <input type="text" id="address" placeholder="House address in Sapele" required>
+            </div>
+        </div>
+
+        <div id="errorMsg" class="error-box"></div>
+        <button type="submit" class="submit-btn">Complete Registration</button>
+    </form>
+</div>
+
+<footer>
+    © 2026 Sapele Channels. All data is encrypted and secure.
+</footer>
+
+<script type="module">
+// API Configuration
+import { API_BASE_URL } from './config.js';
+
+class ApiService {
+  constructor() {
+    this.token = localStorage.getItem('token');
+  }
+
+  setToken(token) {
+    this.token = token;
+    localStorage.setItem('token', token);
+  }
+
+  async request(endpoint, options = {}) {
+    const url = `${API_BASE_URL}${endpoint}`;
+    const headers = {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    };
+
+    if (this.token) {
+      headers.Authorization = `Bearer ${this.token}`;
+    }
+
+    try {
+      const response = await fetch(url, {
+        method: options.method || 'GET',
+        headers,
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || error.errors?.join(', ') || 'Request failed');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('API Error:', error);
+      throw error;
+    }
+  }
+
+  register(userData) {
+    return this.request('/auth/register', {
+      method: 'POST',
+      body: userData,
+    });
+  }
+}
+
+const apiService = new ApiService();
+
+// Get Plan Info from URL
+const urlParams = new URLSearchParams(window.location.search);
+const plan = urlParams.get('plan') || 'Silver';
+const price = urlParams.get('price') || (plan === 'Diamond' ? '$70/mo' : plan === 'Premium' ? '$50/mo' : '$30/mo');
+
+if (plan) {
+    document.getElementById('planTitle').innerText = `${plan} Membership`;
+    document.getElementById('planPrice').innerText = price;
+}
+
+// DOB Display Logic
+const dobInput = document.getElementById('dob');
+const dobDisplay = document.getElementById('dobDisplay');
+dobInput.addEventListener('change', () => {
+    if(dobInput.value) {
+        dobDisplay.style.display = "inline-block";
+        dobDisplay.innerText = `🎂 DOB: ${dobInput.value}`;
+    }
+});
+
+// Form Submission with API Integration
+const form = document.getElementById('registerForm');
+const password = document.getElementById('password');
+const confirmPassword = document.getElementById('confirmPassword');
+const errorMsg = document.getElementById('errorMsg');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorMsg.innerText = "";
+
+    // Basic validation
+    if (password.value !== confirmPassword.value) {
+        errorMsg.innerText = "❌ Passwords do not match!";
+        return;
+    }
+
+    const fullName = document.getElementById('fullName').value;
+    const userId = document.getElementById('userId').value;
+    const phone = document.getElementById('phone').value;
+    const address = document.getElementById('address').value;
+    const dob = dobInput.value;
+
+    const btn = document.querySelector('.submit-btn');
+    btn.innerText = "Creating Account...";
+    btn.disabled = true;
+
+    try {
+        const response = await apiService.register({
+            fullName,
+            userId,
+            password: password.value,
+            confirmPassword: confirmPassword.value,
+            phone,
+            address,
+            dob,
+            membership: plan,
+            price
+        });
+
+        // Save token
+        apiService.setToken(response.token);
+
+        // Save temporary receipt details for the next page
+        sessionStorage.setItem('registrationReceipt', JSON.stringify({
+            fullName,
+            userId,
+            password: password.value,
+            membership: plan,
+            isActive: false,
+        }));
+
+        // Show success and redirect to receipt page
+        errorMsg.style.color = '#4ade80';
+        errorMsg.innerText = "✅ Account Created Successfully! Redirecting to your receipt...";
+        
+        setTimeout(() => {
+            window.location.href = "register-receipt.html";
+        }, 1200);
+    } catch (error) {
+        btn.innerText = "Complete Registration";
+        btn.disabled = false;
+        errorMsg.innerText = "❌ " + error.message;
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Command Center | Sapele Channels</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary-gold: #facc15;
+    --danger: #ef4444;
+    --glass: rgba(255, 255, 255, 0.05);
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #020617;
+  color: #f1f5f9;
+  padding-bottom: 40px;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo { font-size: 20px; font-weight: 700; color: var(--primary-gold); }
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 6px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.container { max-width: 700px; margin: 20px auto; padding: 0 15px; }
+
+.section-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+    display: block;
+}
+
+/* ADJUSTED CARD FIX */
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  padding: 20px; /* Reduced padding */
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  height: auto; /* Ensures it only takes required space */
+}
+
+.input-group { margin-bottom: 15px; }
+.input-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: var(--primary-gold);
+    font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  height: 100px; /* Reduced height to fit properly */
+  resize: none;
+  box-sizing: border-box;
+}
+
+input[type="file"] {
+    background: rgba(255,255,255,0.05);
+    padding: 8px;
+    border-radius: 8px;
+    width: 100%;
+    color: #94a3b8;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.post-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary-gold);
+  color: #000;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.post-btn:disabled { background: #4b5563; cursor: not-allowed; }
+
+/* RECENT POSTS */
+.admin-post {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.admin-post strong { color: var(--primary-gold); }
+.admin-post small { color: #64748b; font-size: 11px; display: block; margin-bottom: 10px; }
+
+.media-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.media-preview {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.delete-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .card { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ADMIN COMMAND</div>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+  <span class="section-title">Compose Gist</span>
+  <div class="card">
+    <div class="input-group">
+        <label>Post Text</label>
+        <textarea id="text" placeholder="Write the update here..."></textarea>
+    </div>
+
+    <div class="input-group">
+        <label>📷 Upload Images</label>
+        <input type="file" id="imageFile" accept="image/*" multiple>
+    </div>
+
+    <div class="input-group">
+        <label>🎥 Upload Videos</label>
+        <input type="file" id="videoFile" accept="video/*" multiple>
+    </div>
+
+    <button class="post-btn" id="publishBtn" onclick="handlePost()">Publish to Dashboard</button>
+  </div>
+
+  <span class="section-title">Live Updates Management</span>
+  <div id="adminPosts"></div>
+
+</div>
+
+<script type="module">
+// API Configuration
+import { API_BASE_URL } from './config.js';
+
+class ApiService {
+  constructor() {
+    this.token = localStorage.getItem('token');
+  }
+
+  setToken(token) {
+    this.token = token;
+    localStorage.setItem('token', token);
+  }
+
+  clearToken() {
+    this.token = null;
+    localStorage.removeItem('token');
+  }
+
+  async request(endpoint, options = {}) {
+    const url = `${API_BASE_URL}${endpoint}`;
+    const headers = {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    };
+
+    if (this.token) {
+      headers.Authorization = `Bearer ${this.token}`;
+    }
+
+    try {
+      const response = await fetch(url, {
+        method: options.method || 'GET',
+        headers,
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || error.errors?.join(', ') || 'Request failed');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('API Error:', error);
+      throw error;
+    }
+  }
+
+  createAdminPost(content, mediaUrls = []) {
+    return this.request('/admin/posts', {
+      method: 'POST',
+      body: { content, mediaUrls },
+    });
+  }
+
+  getAdminPosts(limit = 50) {
+    return this.request(`/admin/posts?limit=${limit}`);
+  }
+
+  deleteAdminPost(id) {
+    return this.request(`/admin/posts/${id}`, {
+      method: 'DELETE',
+    });
+  }
+
+  getDashboardStats() {
+    return this.request('/admin/stats');
+  }
+}
+
+const apiService = new ApiService();
+let adminPosts = [];
+
+async function handlePost() {
+    const text = document.getElementById("text").value.trim();
+    const imgInput = document.getElementById("imageFile");
+    const vidInput = document.getElementById("videoFile");
+    const btn = document.getElementById("publishBtn");
+
+    if (!text) return alert("Post text is required!");
+
+    btn.disabled = true;
+    btn.innerText = "Processing...";
+
+    // For now, we'll post without media URLs (you can enhance this for file upload)
+    try {
+        const response = await apiService.createAdminPost(text, []);
+        
+        alert("Gist Published!");
+        document.getElementById("text").value = "";
+        imgInput.value = "";
+        vidInput.value = "";
+        
+        renderAdminPosts();
+    } catch (error) {
+        alert("Error publishing gist: " + error.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "Publish to Dashboard";
+    }
+}
+
+function formatDate(isoString) {
+    const d = new Date(isoString);
+    return d.toLocaleString('en-GB', {
+        day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+    });
+}
+
+async function renderAdminPosts() {
+  const container = document.getElementById("adminPosts");
+  container.innerHTML = "<p style='text-align:center; color: #94a3b8;'>Loading posts...</p>";
+
+  try {
+    const response = await apiService.getAdminPosts();
+    adminPosts = response.posts || [];
+
+    container.innerHTML = "";
+
+    if (adminPosts.length === 0) {
+      container.innerHTML = "<p style='text-align:center; color: #94a3b8;'>No posts published yet.</p>";
+      return;
+    }
+
+    adminPosts.forEach((p, index) => {
+      const div = document.createElement("div");
+      div.className = "admin-post";
+
+      let mediaHtml = '<div class="media-container">';
+      if (p.mediaUrls && p.mediaUrls.length > 0) {
+          p.mediaUrls.forEach(url => {
+              mediaHtml += `<img class="media-preview" src="${url}" onerror="this.style.display='none'">`;
+          });
+      }
+      mediaHtml += '</div>';
+
+      div.innerHTML = `
+        <button class="delete-btn" onclick="deletePost('${p.id}')">Delete</button>
+        <strong>${p.authorName || 'Sapele Channels'}</strong>
+        <small>${formatDate(p.createdAt)}</small>
+        <p style="font-size: 14px; line-height: 1.4; margin: 10px 0;">${p.content}</p>
+        ${(p.mediaUrls && p.mediaUrls.length > 0) ? mediaHtml : ""}
+      `;
+      container.appendChild(div);
+    });
+  } catch (error) {
+    container.innerHTML = `<p style='text-align:center; color: #f87171;'>Error loading posts: ${error.message}</p>`;
+  }
+}
+
+async function deletePost(postId) {
+    if (confirm("Delete this gist permanently?")) {
+        try {
+            await apiService.deleteAdminPost(postId);
+            alert("Gist deleted!");
+            renderAdminPosts();
+        } catch (error) {
+            alert("Error deleting gist: " + error.message);
+        }
+    }
+}
+
+function logout() {
+    apiService.clearToken();
+    window.location.href = "index.html";
+}
+
+// Check authentication and load posts
+window.addEventListener('load', async () => {
+    if (!apiService.token) {
+        alert("Please login as admin first");
+        window.location.href = "admin-auth.html";
+        return;
+    }
+
+    try {
+        await apiService.getDashboardStats();
+        renderAdminPosts();
+    } catch (error) {
+        apiService.clearToken();
+        alert("Admin access required. Please sign in.");
+        window.location.href = "admin-auth.html";
+    }
+});
+</script>
+
+</body>
+</html>

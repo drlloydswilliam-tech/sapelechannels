@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Login | Sapele Channels Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --gold: #facc15;
+        --dark: #020617;
+        --glass: rgba(30, 41, 59, 0.7);
+    }
+    body {
+        margin: 0;
+        background: radial-gradient(circle at bottom, #1e293b, var(--dark));
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Inter', sans-serif;
+        color: white;
+    }
+    .login-card {
+        background: var(--glass);
+        backdrop-filter: blur(20px);
+        padding: 40px;
+        border-radius: 28px;
+        border: 1px solid rgba(255,255,255,0.1);
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        text-align: center;
+    }
+    .logo { font-size: 22px; font-weight: 800; color: var(--gold); margin-bottom: 10px; }
+    p { color: #94a3b8; font-size: 14px; margin-bottom: 30px; }
+    
+    .input-box { margin-bottom: 15px; text-align: left; }
+    label { display: block; font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; margin-bottom: 5px; margin-left: 5px; }
+    input {
+        width: 100%;
+        padding: 15px;
+        background: rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 12px;
+        color: white;
+        font-size: 16px;
+        outline: none;
+        transition: 0.3s;
+    }
+    input:focus { border-color: var(--gold); box-shadow: 0 0 15px rgba(250, 204, 21, 0.1); }
+    
+    button {
+        width: 100%;
+        padding: 16px;
+        background: var(--gold);
+        border: none;
+        border-radius: 12px;
+        color: #000;
+        font-weight: 800;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+    button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .error { color: #ef4444; font-size: 13px; font-weight: 600; margin-top: 15px; display: none; }
+</style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="logo">SAPELE CHANNELS</div>
+    <p>Authentication Required</p>
+    
+    <div class="input-box">
+        <label>Admin User</label>
+        <input type="text" id="user" placeholder="Adminid">
+    </div>
+    <div class="input-box">
+        <label>Security Key</label>
+        <input type="password" id="pass" placeholder="Enter Password">
+    </div>
+    
+    <button onclick="attemptLogin()">Verify & Enter</button>
+    <div id="errMsg" class="error">Access Denied: Invalid Credentials</div>
+</div>
+
+<script type="module">
+// API Configuration
+import { API_BASE_URL } from './config.js';
+
+class ApiService {
+  constructor() {
+    this.token = localStorage.getItem('token');
+  }
+
+    setToken(token) {
+      this.token = token;
+      localStorage.setItem('token', token);
+    }
+
+    async request(endpoint, options = {}) {
+      const url = `${API_BASE_URL}${endpoint}`;
+      const headers = {
+        'Content-Type': 'application/json',
+        ...options.headers,
+      };
+
+      if (this.token) {
+        headers.Authorization = `Bearer ${this.token}`;
+      }
+
+      const response = await fetch(url, {
+        method: options.method || 'GET',
+        headers,
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || error.errors?.join(', ') || 'Request failed');
+      }
+
+      return response.json();
+    }
+
+    login(user, password) {
+      return this.request('/auth/login', {
+        method: 'POST',
+        body: { user, password },
+      });
+    }
+  }
+
+  const apiService = new ApiService();
+
+  async function attemptLogin() {
+    const u = document.getElementById('user').value.trim();
+    const p = document.getElementById('pass').value.trim();
+    const err = document.getElementById('errMsg');
+    const btn = document.querySelector('button');
+
+    if (!u || !p) {
+      err.innerText = 'Please enter both username and password';
+      err.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = 'Checking...';
+    err.style.display = 'none';
+
+    try {
+      const response = await apiService.login(u, p);
+      if (response.user?.role !== 'admin') {
+        throw new Error('Admin-only credentials required');
+      }
+
+      apiService.setToken(response.token);
+      window.location.href = 'admin.html';
+    } catch (error) {
+      err.innerText = error.message || 'Access Denied: Invalid Credentials';
+      err.style.display = 'block';
+      setTimeout(() => { err.style.display = 'none'; }, 3500);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Verify & Enter';
+    }
+  }
+</script>
+</body>
+</html>
